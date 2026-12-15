@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-872
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.residentialcarementalhealthsubstanceabuse.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-872")
+  (:iri-base "https://itonami.cloud/ns/residential-care-mental-health-substance-abuse#")
+
+  (class :residential-care-mental-health-substance-abuse/ResidentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-mental-health-substance-abuse/DomainGovernedArtifact])
+    (:primary-key :residential-care-mental-health-substance-abuse/entityId)
+    (:required [:residential-care-mental-health-substance-abuse/entityId :residential-care-mental-health-substance-abuse/residentName :residential-care-mental-health-substance-abuse/registrationDate :residential-care-mental-health-substance-abuse/verificationStatus :residential-care-mental-health-substance-abuse/careLevel :residential-care-mental-health-substance-abuse/guardianContact])
+    (:invariant "The target ResidentRecord must exist AND have verificationStatus = true before any proposal is accepted.")
+    (:meaning "Hard governor check — permanent, un-overridable"))
+
+  (class :residential-care-mental-health-substance-abuse/CareProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-mental-health-substance-abuse/DomainGovernedArtifact])
+    (:primary-key :residential-care-mental-health-substance-abuse/entityId)
+    (:required [:residential-care-mental-health-substance-abuse/entityId :residential-care-mental-health-substance-abuse/proposalType :residential-care-mental-health-substance-abuse/effect :residential-care-mental-health-substance-abuse/submittedAt :residential-care-mental-health-substance-abuse/targetResidentId :residential-care-mental-health-substance-abuse/proposalBody])
+    (:invariant "Every CareProposal must have effect = 'propose'; any other effect value is rejected.")
+    (:meaning "Hard governor check — permanent, un-overridable"))
+
+  (class :residential-care-mental-health-substance-abuse/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-mental-health-substance-abuse/DomainGovernedArtifact])
+    (:primary-key :residential-care-mental-health-substance-abuse/entityId)
+    (:required [:residential-care-mental-health-substance-abuse/entityId :residential-care-mental-health-substance-abuse/decisionOutcome :residential-care-mental-health-substance-abuse/decidedAt :residential-care-mental-health-substance-abuse/governorChecksPassed :residential-care-mental-health-substance-abuse/scopeExclusionTriggered :residential-care-mental-health-substance-abuse/advisorRecommendation])
+    (:invariant "Proposals touching medication, clinical diagnosis, care-plan changes, physical restraint, guardianship/custody decisions, disciplinary actio")
+    (:meaning "Hard governor check — permanent, un-overridable"))
+
+  (class :residential-care-mental-health-substance-abuse/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-mental-health-substance-abuse/DomainGovernedArtifact])
+    (:primary-key :residential-care-mental-health-substance-abuse/entityId)
+    (:required [:residential-care-mental-health-substance-abuse/entityId :residential-care-mental-health-substance-abuse/entryTimestamp :residential-care-mental-health-substance-abuse/eventType :residential-care-mental-health-substance-abuse/relatedProposalId :residential-care-mental-health-substance-abuse/actorIdentity :residential-care-mental-health-substance-abuse/ledgerSequence])
+    (:invariant "AuditLedgerEntry records are immutable once written; no update or delete operation is permitted on existing entries.")
+    (:meaning "Audit integrity constraint"))
+
+  (class :residential-care-mental-health-substance-abuse/StaffShiftProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-mental-health-substance-abuse/DomainGovernedArtifact])
+    (:primary-key :residential-care-mental-health-substance-abuse/entityId)
+    (:required [:residential-care-mental-health-substance-abuse/entityId :residential-care-mental-health-substance-abuse/shiftDate :residential-care-mental-health-substance-abuse/staffRole :residential-care-mental-health-substance-abuse/shiftDurationHours :residential-care-mental-health-substance-abuse/isApproved])
+    (:invariant "The system operates in phases 0–3 (read-only → resident-note logging → visit scheduling → supply coordination); actions outside the current")
+    (:meaning "Deployment lifecycle constraint"))
+
+  (class :residential-care-mental-health-substance-abuse/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:residential-care-mental-health-substance-abuse/DomainGovernedArtifact])
+    (:primary-key :residential-care-mental-health-substance-abuse/entityId)
+    (:required [:residential-care-mental-health-substance-abuse/entityId :residential-care-mental-health-substance-abuse/concernDescription :residential-care-mental-health-substance-abuse/severityLevel :residential-care-mental-health-substance-abuse/flaggedAt :residential-care-mental-health-substance-abuse/escalationRequired])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A flag raised by the coordination actor to indicate a potential safety concern requiring escalation."))
+
+  (relation :residential-care-mental-health-substance-abuse/residentHasProposals
+    (:from :residential-care-mental-health-substance-abuse/ResidentRecord)
+    (:to :residential-care-mental-health-substance-abuse/CareProposal)
+    (:foreign-key :residential-care-mental-health-substance-abuse/entityId))
+
+  (relation :residential-care-mental-health-substance-abuse/proposalHasGovernorDecision
+    (:from :residential-care-mental-health-substance-abuse/CareProposal)
+    (:to :residential-care-mental-health-substance-abuse/GovernorDecision)
+    (:foreign-key :residential-care-mental-health-substance-abuse/entityId))
+
+  (relation :residential-care-mental-health-substance-abuse/proposalHasLedgerEntries
+    (:from :residential-care-mental-health-substance-abuse/CareProposal)
+    (:to :residential-care-mental-health-substance-abuse/AuditLedgerEntry)
+    (:foreign-key :residential-care-mental-health-substance-abuse/entityId))
+
+  (relation :residential-care-mental-health-substance-abuse/residentHasSafetyConcerns
+    (:from :residential-care-mental-health-substance-abuse/ResidentRecord)
+    (:to :residential-care-mental-health-substance-abuse/SafetyConcernFlag)
+    (:foreign-key :residential-care-mental-health-substance-abuse/entityId))
+
+  (relation :residential-care-mental-health-substance-abuse/staffShiftProposedForResident
+    (:from :residential-care-mental-health-substance-abuse/ResidentRecord)
+    (:to :residential-care-mental-health-substance-abuse/StaffShiftProposal)
+    (:foreign-key :residential-care-mental-health-substance-abuse/entityId))
+
+  (action :residential-care-mental-health-substance-abuse/submit-care-proposal
+    (:target :residential-care-mental-health-substance-abuse/CareProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new CareProposal with effect 'propose' targeting a verified ResidentRecord, initiating the Governor pipeline."))
+
+  (action :residential-care-mental-health-substance-abuse/render-governor-decision
+    (:target :residential-care-mental-health-substance-abuse/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Evaluates a CareProposal through the three hard governor checks and produces a decision of commit, hold, or escalate."))
+
+  (action :residential-care-mental-health-substance-abuse/append-audit-ledger-entry
+    (:target :residential-care-mental-health-substance-abuse/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the append-only audit ledger recording a state transition or governance outcome."))
+
+  (action :residential-care-mental-health-substance-abuse/flag-safety-concern
+    (:target :residential-care-mental-health-substance-abuse/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a SafetyConcernFlag linked to a ResidentRecord with severity assessment and optional escalation trigger."))
+
+  (action :residential-care-mental-health-substance-abuse/propose-staff-shift
+    (:target :residential-care-mental-health-substance-abuse/StaffShiftProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a StaffShiftProposal for review by the Governor, subject to the same propose-only effect constraint."))
+
+)
