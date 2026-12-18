@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResidentRecord } from './ResidentRecord.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic872SchemeEntry } from './Isic872SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareProposal {
+export namespace Isic872Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'effect'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proposalBody'
-    | 'proposalType'
-    | 'submittedAt'
-    | 'targetResidentId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governorDecisions: GovernorDecision.ObjectSet;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly resident: $SingleLinkAccessor<ResidentRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic872SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,21 +52,9 @@ export namespace CareProposal {
     /**
      *   property status: active
      *
-     *   display name: 'Effect'
-     */
-    readonly effect: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,27 +70,39 @@ export namespace CareProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ProposalBody'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalBody: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalType'
+     *   display name: 'ReceiptId'
      */
-    readonly proposalType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetResidentId'
+     *   display name: 'RootCid'
      */
-    readonly targetResidentId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace CareProposal {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareProposal, CareProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic872Receipt, Isic872Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareProposal.Props = keyof CareProposal.Props,
-  > = $Osdk.Instance<CareProposal, OPTIONS, K>;
+    K extends keyof Isic872Receipt.Props = keyof Isic872Receipt.Props,
+  > = $Osdk.Instance<Isic872Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareProposal.Props = keyof CareProposal.Props,
+    K extends keyof Isic872Receipt.Props = keyof Isic872Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareProposal extends $ObjectTypeDefinition {
+export interface Isic872Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareProposal';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic872Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareProposal.ObjectSet;
-    props: CareProposal.Props;
-    linksType: CareProposal.Links;
-    strictProps: CareProposal.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CareProposal';
-    description: 'A proposal submitted by the coordination actor for review by the Governor; all proposals must carry :effect :propose and fall within the allowed scope.';
-    displayName: 'Care Proposal';
+    objectSet: Isic872Receipt.ObjectSet;
+    props: Isic872Receipt.Props;
+    linksType: Isic872Receipt.Links;
+    strictProps: Isic872Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic872Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-872.';
+    displayName: 'ISIC-872 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface CareProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      resident: $ObjectMetadata.Link<ResidentRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic872SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,21 +187,9 @@ export interface CareProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Effect'
-       */
-      effect: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +205,39 @@ export interface CareProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProposalBody'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalBody: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalType'
+       *   display name: 'ReceiptId'
        */
-      proposalType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetResidentId'
+       *   display name: 'RootCid'
        */
-      targetResidentId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface CareProposal extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareProposal';
+    rid: 'ri.Isic872Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareProposal = {
+export const Isic872Receipt = {
   type: 'object',
-  apiName: 'CareProposal',
+  apiName: 'Isic872Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareProposal',
+    rid: 'ri.Isic872Receipt',
   },
-} satisfies CareProposal & { internalDoNotUseMetadata: { rid: string } } as CareProposal;
+} satisfies Isic872Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic872Receipt;

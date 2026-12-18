@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-872" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-872-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.residentialcarementalhealthsubstanceabuse" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic872" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic872" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Residential Care Coordination Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISIC Rev.4 class 872 residential care facilities serving individuals with intellectual disabilities, mental health conditions, and substance use disorders, enforcing a propose-ad" as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/residential-care-mental-health-substance-abuse-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-872 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-872: cloud-itonami-isic-872" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic872ToRepositoryAnchor",
+    "fromObject": "Isic872SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic872ToCanonicalParent",
+    "fromObject": "Isic872SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-872-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ResidentRecord": "entityId",
-  "CareProposal": "entityId",
-  "GovernorDecision": "entityId",
-  "AuditLedgerEntry": "entityId",
-  "StaffShiftProposal": "entityId",
-  "SafetyConcernFlag": "entityId"
+  "Isic872SchemeEntry": "schemeEntryId",
+  "Isic872ConceptNode": "conceptNodeId",
+  "Isic872CrosswalkEdge": "crosswalkEdgeId",
+  "Isic872Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "submit-care-proposal": {
-    "objectType": "CareProposal",
-    "primaryKey": "entityId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic872SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "render-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "entityId"
+  "register-concept-node": {
+    "objectType": "Isic872ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "append-audit-ledger-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entityId"
-  },
-  "flag-safety-concern": {
-    "objectType": "SafetyConcernFlag",
-    "primaryKey": "entityId"
-  },
-  "propose-staff-shift": {
-    "objectType": "StaffShiftProposal",
-    "primaryKey": "entityId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic872CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
